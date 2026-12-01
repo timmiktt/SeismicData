@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seismic-sep"
+version = "0.1.0"
+description = "Load miniSEED seismic data into a normalised SQLite database and visualise it"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "obspy>=1.4",
+    "numpy",
+    "matplotlib",
+    "requests",
+    "pandas",
+    "pyproj",
+    "contextily",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+seismic_sep = ["schema.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
