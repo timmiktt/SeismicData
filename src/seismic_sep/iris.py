@@ -27,6 +27,7 @@ class StationInfo:
     end: UTCDateTime | None
 
     def active_at(self, t: UTCDateTime) -> bool:
+        """True if this station epoch was operating at time t."""
         return (self.start is None or self.start <= t) and (self.end is None or t <= self.end)
 
 
@@ -104,6 +105,7 @@ def select_stations(
       4. most recent start date.
     """
     def rank(c: StationInfo) -> tuple[bool, bool, float, float]:
+        """Sort key: lower is better."""
         return (
             c.network != preferred_network,
             not c.active_at(reference_time),

@@ -16,7 +16,7 @@ import numpy as np
 import obspy
 from obspy import UTCDateTime
 
-#: Alternating trace colours, as on classic helicorder displays.
+#: Alternating trace colors, as on classic helicorder displays.
 ROW_COLORS = ("#1f1f1f", "#c62828", "#1565c0", "#2e7d32")
 
 

@@ -44,11 +44,12 @@ def create_schema(conn: sqlite3.Connection) -> None:
 # "Get or create" helpers for the dimension tables
 # --------------------------------------------------------------------------- #
 def _location_code(raw: str) -> str:
-    """Normalise the miniSEED blank location code ("--" or "") to ""."""
+    """Normalize the miniSEED blank location code ("--" or "") to ""."""
     return "" if raw in ("", "--") else raw
 
 
 def get_or_create_network(conn: sqlite3.Connection, code: str) -> int:
+    """Return the id of the network with this code, inserting it if new."""
     conn.execute("INSERT OR IGNORE INTO network (code) VALUES (?)", (code,))
     return conn.execute(
         "SELECT network_id FROM network WHERE code = ?", (code,)
@@ -56,6 +57,7 @@ def get_or_create_network(conn: sqlite3.Connection, code: str) -> int:
 
 
 def get_or_create_station(conn: sqlite3.Connection, network: str, code: str) -> int:
+    """Return the id of the station, creating it and its network if new."""
     network_id = get_or_create_network(conn, network)
     conn.execute(
         "INSERT OR IGNORE INTO station (network_id, code) VALUES (?, ?)",
@@ -70,6 +72,7 @@ def get_or_create_station(conn: sqlite3.Connection, network: str, code: str) -> 
 def get_or_create_channel(
     conn: sqlite3.Connection, station_id: int, location: str, code: str, sample_rate: float
 ) -> int:
+    """Return the id of the channel, creating it if new; refuse a different sample rate."""
     conn.execute(
         """INSERT OR IGNORE INTO channel (station_id, location_code, code, sample_rate_hz)
            VALUES (?, ?, ?, ?)""",

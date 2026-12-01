@@ -2,8 +2,9 @@
 --
 -- Design goals
 --   * Third Normal Form: every non-key column depends on the key, the whole key,
---     and nothing but the key. Derived values (segment end time, chunk start
---     time) are NOT stored; they are computed in views.
+--     and nothing but the key. Values that can be calculated are NOT stored:
+--     segment end time is computed in the v_trace_segment view, and the
+--     number of samples in a chunk is length(samples) / 4.
 --   * Integrity is enforced by the database itself: primary keys, foreign keys,
 --     UNIQUE natural keys, NOT NULL and CHECK constraints.
 --
@@ -34,7 +35,7 @@ CREATE TABLE IF NOT EXISTS station (
     UNIQUE (network_id, code)
 );
 
--- A recording channel at a station, e.g. location "--", channel EHZ.
+-- A recording channel at a station, e.g. channel EHZ with a blank location code.
 -- In miniSEED an empty location code is commonly written as "--"; it is
 -- stored here as an empty string so there is exactly one representation.
 CREATE TABLE IF NOT EXISTS channel (

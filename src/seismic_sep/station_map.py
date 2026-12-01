@@ -41,7 +41,7 @@ def plot_station_map(
     lat = np.array([s["latitude"] for s in located])
     x, y = _TO_MERC.transform(lon, lat)
 
-    # Mercator stretches distances by 1/cos(latitude); pad in true kilometres.
+    # Mercator stretches distances by 1/cos(latitude); pad in true kilometers.
     pad = padding_km * 1000 / np.cos(np.radians(lat.mean()))
     x0, x1, y0, y1 = x.min() - pad, x.max() + pad, y.min() - pad, y.max() + pad
 
@@ -69,7 +69,7 @@ def plot_station_map(
                     textcoords="offset points", fontsize=10, fontweight="bold", zorder=4,
                     bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none", alpha=0.8))
 
-    # Legend proxies
+    # Empty plots that exist only to create the two legend entries
     ax.scatter([], [], marker="^", s=120, c="#d32f2f", edgecolors="black",
                label="Station in miniSEED data")
     ax.scatter([], [], marker="^", s=90, c="#1565c0", edgecolors="black",
@@ -86,7 +86,7 @@ def plot_station_map(
             log.warning("Basemap unavailable (%s); drawing map without tiles", exc)
             ax.set_facecolor("#eef3f7")
 
-    # Label the axes in degrees even though the data is in metres.
+    # Label the axes in degrees even though the data is in meters.
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{_TO_LONLAT.transform(v, 0)[0]:.2f}°"))
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{_TO_LONLAT.transform(0, v)[1]:.2f}°"))
     ax.tick_params(labelsize=8)

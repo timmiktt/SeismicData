@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "seismic-sep"
 version = "0.1.0"
-description = "Load miniSEED seismic data into a normalised SQLite database and visualise it"
+description = "Load miniSEED seismic data into a normalized SQLite database and visualize it"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
